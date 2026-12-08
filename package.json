@@ -1,0 +1,33 @@
+{
+  "private": true,
+  "name": "omakase-daily",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "deploy": "npm run type-check && npm run test:unit && npm run build && npm run verify:build && devvit upload",
+    "type-check": "tsc -p tools/tsconfig.shared.json --noEmit && tsc -p tools/tsconfig.client.json --noEmit && tsc -p tools/tsconfig.server.json --noEmit && tsc -p tools/tsconfig.vite.json --noEmit",
+    "test:unit": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test \"src/**/*.test.ts\"",
+    "verify:seeds": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/verify-seeds.ts",
+    "verify:build": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/verify-build.ts",
+    "login": "devvit login"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@devvit/analytics": "0.15.6",
+    "@devvit/start": "0.15.6",
+    "@devvit/web": "0.15.6",
+    "@hono/node-server": "2.1.6",
+    "devvit": "0.15.6",
+    "hono": "4.13.17"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.3.5"
+  }
+}

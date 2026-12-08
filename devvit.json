@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "omakase-daily",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "height": "tall",
+        "entry": "splash.html"
+      },
+      "game": {
+        "height": "tall",
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "journeys": true,
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": ["SUBMIT_COMMENT"]
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Open today's OMAKASE counter",
+        "description": "Create or open today's daily OMAKASE tasting post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Debug: reset my daily tasting",
+        "description": "Clear your saved OMAKASE service on this post for testing",
+        "location": "post",
+        "postFilter": "currentApp",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/reset-progress"
+      },
+      {
+        "label": "Create extra OMAKASE test day",
+        "description": "Create a test post with a chosen Critic Craving",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/create-test-form"
+      }
+    ]
+  },
+  "forms": {
+    "createTestDay": "/internal/form/create-test-day"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onPostDelete": "/internal/triggers/on-post-delete",
+    "onCommentDelete": "/internal/triggers/on-comment-delete"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-omakase-post": {
+        "endpoint": "/internal/triggers/daily-post",
+        "cron": "0 9 * * *"
+      }
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  }
+}

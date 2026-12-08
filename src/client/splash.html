@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="splash.css" />
+    <title>OMAKASE — Daily Kyoto Tasting Counter</title>
+  </head>
+  <body>
+    <div id="svg-defs-host" aria-hidden="true"></div>
+    <main class="splash-shell">
+      <div class="hinoki-grain" aria-hidden="true"></div>
+      <div class="lantern-glow" aria-hidden="true"></div>
+
+      <section class="splash-content">
+        <div class="splash-left">
+          <div class="eyebrow-row">
+            <span class="hanko-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 6v12M6 12h12"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></span>
+            <span id="day-badge" class="day-badge">DAILY COUNTER</span>
+            <span id="streak-pill" class="streak-pill hidden"></span>
+          </div>
+
+          <h1 class="brand-title">OMAKASE</h1>
+          <p class="brand-sub">
+            Craft a 3-course Kyoto lacquer counter. Align flavors, ignite cascades, outscore the community.
+          </p>
+
+          <div class="craving-card">
+            <div class="craving-top">
+              <span class="craving-label">TODAY’S CRITIC CRAVING</span>
+              <span id="voted-badge" class="voted-badge hidden">★ COMMUNITY PICK</span>
+            </div>
+            <strong id="critic-name" class="craving-value">Loading today’s menu…</strong>
+          </div>
+
+          <div class="cta-row">
+            <button id="open-counter-btn" class="cta-btn" type="button">
+              <span>OPEN COUNTER</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <p id="live-meta" class="live-meta">60–90 sec · 3 locking courses · Same daily catch for all chefs</p>
+        </div>
+
+        <div class="splash-right" aria-hidden="true">
+          <div class="mini-tray">
+            <div class="mini-tray-rim">
+              <div class="mini-tray-inner">
+                <div id="mini-grid" class="mini-grid"></div>
+                <svg class="mini-arcs" viewBox="0 0 300 300" aria-hidden="true">
+                  <path class="m-arc gold" d="M 50 50 Q 100 34 150 50" />
+                  <path class="m-arc gold" d="M 50 50 Q 34 100 50 150" />
+                  <path class="m-arc jade" d="M 50 150 Q 100 134 150 150" />
+                  <path class="m-arc verm" d="M 150 150 Q 200 134 250 150" />
+                </svg>
+              </div>
+            </div>
+            <div class="mini-caption">3×3 LACQUER CASCADE</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="splash.ts"></script>
+  </body>
+</html>

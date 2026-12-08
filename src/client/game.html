@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="game.css" />
+    <title>OMAKASE — Daily Kyoto Tasting Counter</title>
+  </head>
+  <body>
+    <div id="svg-defs-host" aria-hidden="true"></div>
+    <div id="app" class="app-shell">
+      <div class="hinoki-backdrop" aria-hidden="true"></div>
+
+      <!-- Compact Top Lacquer Header -->
+      <header class="top-bar">
+        <div class="brand-cluster">
+          <span class="hanko-mini" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 6v12M6 12h12"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></span>
+          <div class="brand-meta">
+            <div class="hdr-day-row">
+              <span id="hdr-day" class="hdr-day">OMAKASE</span>
+              <span id="hdr-voted-pill" class="hdr-voted-pill hidden">★ PICK</span>
+            </div>
+            <span id="hdr-critic" class="hdr-critic">Loading today’s counter…</span>
+          </div>
+        </div>
+
+        <div class="odometer-cluster" aria-live="polite">
+          <div class="odo-top-row">
+            <div class="odo-formula">
+              <span id="odo-course-tag" class="odo-course-tag">C1</span>
+              <span id="odo-flavor" class="odo-flavor">0</span>
+              <span class="odo-x">×</span>
+              <span id="odo-harmony" class="odo-harmony">1.0</span>
+            </div>
+            <span id="odo-preview-tag" class="odo-preview-tag hidden">EST</span>
+          </div>
+          <div class="odo-bottom-row">
+            <div id="odo-lanterns" class="odo-lanterns" aria-label="Lantern Progress"></div>
+            <span id="odo-next-goal" class="odo-next-goal">→20k</span>
+            <span class="odo-tot-lbl">TOT</span>
+            <div id="odo-total" class="odo-total">0</div>
+          </div>
+        </div>
+
+        <div class="hdr-actions">
+          <button id="btn-results" class="icon-btn hidden" type="button" title="Results & Critic's Counter" aria-label="Results"></button>
+          <button id="btn-help" class="icon-btn" type="button" title="How to Play & Support" aria-label="Guide">?</button>
+          <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound"></button>
+        </div>
+      </header>
+
+      <!-- Main Responsive Workspace: Zero-scroll on 288px mobile, spacious side-by-side on desktop -->
+      <main class="counter-stage">
+        <!-- Left/Top: Course Bar + Unwrapped Inspector + 3x3 Urushi Lacquer Tray -->
+        <section class="tray-column">
+          <div class="course-strip">
+            <div class="course-pills" id="course-pills">
+              <span class="cpill active" data-c="1">C1</span>
+              <span class="cpill" data-c="2">C2</span>
+              <span class="cpill" data-c="3">C3</span>
+            </div>
+            <button id="btn-glaze-pill" class="glaze-pill" type="button" title="Select Finishing Glaze (locks when Course 1 serves)">
+              <span id="glaze-pill-icon" class="glaze-dot" aria-hidden="true">✦</span>
+              <span id="glaze-pill-label">Aged Tare · Corners +×0.5</span>
+              <span id="glaze-pill-caret" class="glaze-caret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+
+          <!-- Compact 2-line-capable Inspector (zero hover tooltips, zero ellipsis clipping!) -->
+          <div id="inspector-bar" class="inspector-bar" aria-live="polite">
+            <span id="insp-seal" class="insp-seal seal-rich">● RICH</span>
+            <div class="insp-copy">
+              <strong id="insp-name" class="insp-name">Pick a dish</strong>
+              <span id="insp-rule" class="insp-rule">Tap a dish below, then tap well 1–9. Scores left-to-right!</span>
+            </div>
+          </div>
+
+          <!-- Replay Banner (shown while watching another chef's cascade live!) -->
+          <div id="replay-banner" class="replay-banner hidden">
+            <span id="replay-label" class="replay-label">Replaying House Sensei</span>
+            <button id="btn-exit-replay" class="replay-exit-btn" type="button">Back to Results</button>
+          </div>
+
+          <!-- 3x3 Urushi Lacquer Tray -->
+          <div id="tray-frame" class="tray-frame">
+            <div class="tray-inner-lacquer">
+              <div id="lacquer-grid" class="tray-grid" role="grid" aria-label="3 by 3 Omakase Lacquer Tray"></div>
+              <svg id="arc-overlay" class="arc-overlay" viewBox="0 0 300 300" aria-hidden="true"></svg>
+              <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+            </div>
+            <div id="skip-hint" class="skip-hint hidden">Tap tray to skip animation</div>
+          </div>
+        </section>
+
+        <!-- Right/Bottom: 12-Dish Daily Catch Pantry + Inline Glaze Quick-Pills + Action Controls -->
+        <section class="pantry-column">
+          <div class="pantry-header">
+            <span class="pantry-title">DAILY CATCH (12)</span>
+            <span class="pantry-legend">
+              <span class="leg rich">●Rich</span>
+              <span class="leg bright">▲Bright</span>
+              <span class="leg base">■Base</span>
+              <span class="leg pour">◆Pour</span>
+              <span class="leg fresh">●+25</span>
+            </span>
+          </div>
+
+          <div id="pantry-grid" class="pantry-grid" role="listbox" aria-label="Daily Catch Ingredients"></div>
+
+          <div class="action-bar">
+            <button id="btn-undo" class="sec-btn" type="button">Undo</button>
+            <button id="btn-glaze" class="sec-btn" type="button">Glaze</button>
+            <button id="btn-serve" class="serve-btn" type="button" disabled>
+              <span id="serve-label">PLACE 3 FOR COURSE 1</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Toast Feedback Banner -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Post-Service Results, Critic's Counter & Tomorrow Vote Sheet -->
+      <div id="results-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="res-title">
+        <div class="modal-card results-card">
+          <div class="modal-head">
+            <div>
+              <span id="res-mode-badge" class="mode-badge">OFFICIAL DAILY SERVICE</span>
+              <h2 id="res-title" class="res-title">Grand Itamae</h2>
+            </div>
+            <button id="btn-close-results" class="close-btn" type="button" aria-label="Close">✕</button>
+          </div>
+
+          <div class="res-hero">
+            <div id="res-lanterns" class="res-lanterns"></div>
+            <div id="res-score" class="res-score">0</div>
+            <div id="res-archetype" class="res-archetype">Gilded Unagi Finale</div>
+            <div id="res-courses" class="res-courses">C1: 0 · C2: 0 · C3: 0</div>
+            <div id="res-stats" class="res-stats">Streak 1d · 1 chef served today</div>
+          </div>
+
+          <div class="res-share-row">
+            <button id="btn-share-reddit" class="primary-small-btn" type="button">
+              Share Receipt
+            </button>
+            <button id="btn-copy-grid" class="sec-small-btn" type="button">Copy Grid</button>
+            <button id="btn-practice" class="sec-small-btn" type="button">Practice</button>
+          </div>
+          <p id="share-disclosure" class="share-disclosure">
+            Replies with your spoiler-free 3×3 seal grid under today’s pinned score comment using your Reddit account.
+          </p>
+
+          <!-- Clean 3-Tab Social Panel: Critic's Counter Replays | Daily Top 10 | Tomorrow's Special Vote -->
+          <div class="sheet-tabs">
+            <button id="tab-showcase" class="tab-btn active" type="button">Replays</button>
+            <button id="tab-leaderboard" class="tab-btn" type="button">Top 10</button>
+            <button id="tab-vote" class="tab-btn" type="button">Tomorrow</button>
+          </div>
+
+          <div id="panel-showcase" class="tab-panel">
+            <p class="panel-note">Watch distinct winning cascades live on your tray. House Sensei menus are official 1 / 2 / 3-Lantern par benchmarks.</p>
+            <div id="showcase-list" class="showcase-list"></div>
+          </div>
+
+          <div id="panel-leaderboard" class="tab-panel hidden">
+            <p id="lb-note" class="panel-note">Today’s top ranked subreddit chefs (first official service locks your daily rank).</p>
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+          </div>
+
+          <div id="panel-vote" class="tab-panel hidden">
+            <p id="vote-note" class="panel-note">Vote on tomorrow’s UTC Daily Critic Craving — the winning modifier shapes tomorrow’s scheduled post!</p>
+            <div id="vote-list" class="vote-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glaze Picker Sheet -->
+      <div id="glaze-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="glaze-title">
+        <div class="modal-card compact-card">
+          <div class="modal-head">
+            <h2 id="glaze-title" class="modal-title">Select Finishing Glaze</h2>
+            <button id="btn-close-glaze" class="close-btn" type="button" aria-label="Close">✕</button>
+          </div>
+          <p id="glaze-modal-note" class="panel-note">Choose your Glaze before serving Course 1 (locks once Course 1 is served).</p>
+          <div id="glaze-options" class="glaze-options"></div>
+        </div>
+      </div>
+
+      <!-- Concise Guide & Support Modal (Devvit Rules L133 & L166 compliant) -->
+      <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="modal-card compact-card">
+          <div class="modal-head">
+            <h2 id="help-title" class="modal-title">OMAKASE Field Guide</h2>
+            <button id="btn-close-help" class="close-btn" type="button" aria-label="Close">✕</button>
+          </div>
+          <ul class="guide-list">
+            <li><strong>3 Locking Courses:</strong> Pick 9 of today’s 12 dishes—3 per Course. Dishes placed in Course 1 &amp; 2 lock permanently and fire again in later Courses!</li>
+            <li><strong>Order 1 → 9 Matters:</strong> The tray scores left-to-right, top-to-bottom. Place additive boosters early and <strong>×1.5 Yuzu / ×1.6 Sake</strong> late!</li>
+            <li><strong>Encore (↻):</strong> Matcha &amp; Dashi re-fire adjacent non-Encore dishes once (multiplicative dishes multiply once per course, then add bonus Harmony on Encore).</li>
+            <li><strong>Gold Cell &amp; Fresh Dot:</strong> The glowing gold cell grants <strong>×1.5</strong> base Flavor; gold-dotted dishes get <strong>+25</strong> Fresh Catch bonus.</li>
+          </ul>
+          <div class="targets-box" id="help-targets"></div>
+          <p class="support-note">
+            <strong>Support &amp; Reporting:</strong> Encountered a bug or policy issue? Report it directly via Reddit’s native post report flow or message the subreddit moderators via Modmail.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="game.ts"></script>
+  </body>
+</html>
